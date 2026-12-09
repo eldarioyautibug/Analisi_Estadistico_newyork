@@ -14,7 +14,6 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- MathJax Configuration for rendering math formulas clearly -->
   <script>
     window.MathJax = {
       tex: {
@@ -89,7 +88,6 @@
 
   <main class="main-content">
 
-
     <div id="seccion-inicio" class="pantalla pantalla-activa">
       <section class="hero">
         <div class="hero-overlay"></div>
@@ -160,7 +158,6 @@
         </div>
       </section>
     </div>
-
 
     <div id="seccion-introduccion" class="pantalla">
       <section class="subhero" style="background-image: url('img/img1.jpeg');">
@@ -258,7 +255,6 @@
       </section>
     </div>
 
-
     <div id="seccion-mapaweb" class="pantalla">
       <section class="subhero" style="background-image: url('img/img1.jpeg');">
         <div class="subhero-overlay"></div>
@@ -281,7 +277,6 @@
         </div>
       </section>
     </div>
-
 
     <div id="seccion-descriptiva" class="pantalla">
       <section class="subhero" style="background-image: url('img/imagen2.jpg');">
@@ -308,9 +303,9 @@
             <p>Todos los pozos regulados de petróleo, gas y otros tipos registrados en la base de datos desde 1860.</p>
             <div class="bloque-simbolico">
               <span class="titulo-simbolico">Simbólico</span>
-              <code>N = 34 469 pozos</code>
+              <code>N = 47 501 pozos</code>
               <span style="text-align:center; display:block; font-style:italic; margin: 4px 0;">o</span>
-              <code>P = &#123;x&#8321;, x&#8322;, x&#8323;, &hellip;, x&#8323;&#8324;&#8324;&#8326;&#8329;&#125;</code>
+              <code>P = {x₁, x₂, x₃, …, x₄₇₅₀₁}</code>
               <span style="font-size: 0.82em; opacity: 0.8; display:block; margin-top: 6px;">
                 donde x<sub>i</sub> representa cada pozo registrado.
               </span>
@@ -323,9 +318,9 @@
             <p>Conjunto de pozos utilizados para el análisis estadístico. En este caso coincide con todos los registros disponibles del dataset.</p>
             <div class="bloque-simbolico">
               <span class="titulo-simbolico">Simbólico</span>
-              <code>n = 34 469</code>
+              <code>n = 47 501</code>
               <span style="text-align:center; display:block; font-style:italic; margin: 4px 0;">o</span>
-              <code>M = &#123;x&#8321;, x&#8322;, x&#8323;, &hellip;, x&#8323;&#8324;&#8324;&#8326;&#8329;&#125;</code>
+              <code>M = {x₁, x₂, x₃, …, x₄₇₅₀₁}</code>
             </div>
           </div>
 
@@ -337,7 +332,7 @@
               <span class="titulo-simbolico">Simbólico</span>
               <code>X<sub>i</sub></code>
               <span style="font-size: 0.82em; opacity: 0.8; display:block; margin-top: 6px;">
-                donde i = 1, 2, 3, &hellip;, N
+                donde i = 1, 2, 3, …, N
               </span>
             </div>
           </div>
@@ -363,7 +358,7 @@
       <section class="section-box">
         <div class="section-head">
           <h2>Tabla de variables</h2>
-          <p>Registro de datos del Excel.</p>
+          <p>Registro de datos del Excel, organizado por categorías e incluyendo el alias de cada variable en RStudio.</p>
         </div>
 
         <div class="tabla-contenedor">
@@ -372,6 +367,7 @@
               <tr>
                 <th>Nombre original</th>
                 <th>Nombre</th>
+                <th>Alias en RStudio</th>
                 <th>Descripción</th>
                 <th>Tipo</th>
                 <th>Subtipo</th>
@@ -383,618 +379,68 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>API_WELL_NUMBER</td>
-                <td>NUMERO_DE_POZO_API</td>
-                <td>Identificador principal del pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es un código API único de pozo }</td>
-                <td>R = { x | x ∈ códigos API registrados en el dataset }</td>
-                <td>Sistema regulatorio / base de datos</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>API_HOLE_NUMBER</td>
-                <td>NÚMERO_DE_ORIFICIO_API</td>
-                <td>Identificador del agujero específico dentro del pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es un número identificador de orificio }</td>
-                <td>R = { x | x ∈ códigos registrados en el dataset }</td>
-                <td>Registro técnico de perforación</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>WELL_NAME</td>
-                <td>NOMBRE_DEL_POZO</td>
-                <td>Denominación específica o nombre propio asignado al pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es el nombre asignado a un pozo }</td>
-                <td>R = { x | x ∈ nombres de pozos registrados en el dataset }</td>
-                <td>Registro operativo</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>COMPANY_NAME</td>
-                <td>NOMBRE_DE_LA_COMPAÑÍA</td>
-                <td>Nombre de la empresa propietaria o responsable.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es el nombre de una compañía operadora }</td>
-                <td>R = { x | x ∈ nombres de compañías registradas }</td>
-                <td>Registro administrativo</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>OPERATOR_NUMBER</td>
-                <td>NÚMERO_DE_OPERADOR</td>
-                <td>Código asignado a la empresa operadora.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es un código identificador de operador }</td>
-                <td>R = { x | 1 ≤ x ≤ 9999 }</td>
-                <td>Sistema institucional</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>DEC_DATABASE_LINK</td>
-                <td>ENLACE_A_LA_BASE_DE_DATOS_DEL_DEC</td>
-                <td>Enlace directo al registro oficial de la autoridad ambiental.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = { x | x es una URL válida del sistema DEC }</td>
-                <td>R = { x | x ∈ URLs registradas en el dataset }</td>
-                <td>Base digital institucional</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>COUNTY</td>
-                <td>CONDADO</td>
-                <td>Nombre del condado donde se ubica el pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es el nombre de un condado}</td>
-                <td>R = {x | x ∈ condados registrados en la base de datos}</td>
-                <td>Sistema cartográfico/GIS</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>COUNTY_CODE</td>
-                <td>CÓDIGO_DEL_CONDADO</td>
-                <td>Clave numérica asignada al condado de ubicación.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es un código numérico asignado a un condado}</td>
-                <td>R = {x | x ∈ códigos de condado registrados}</td>
-                <td>Catálogo oficial</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>TOWN</td>
-                <td>MUNICIPIO</td>
-                <td>Localidad donde se encuentra el pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es el nombre de una ciudad o municipio}</td>
-                <td>R = {x | x ∈ municipios registrados en el dataset}</td>
-                <td>Referencia geográfica</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>REGION</td>
-                <td>REGIÓN</td>
-                <td>Zona administrativa o geográfica asignada.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es una región geográfica válida}</td>
-                <td>R = {x | x ∈ regiones registradas}</td>
-                <td>Base geográfica</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>QUAD</td>
-                <td>CUADRANTE</td>
-                <td>Nombre del cuadrante del mapa.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es el nombre de un cuadrante cartográfico}</td>
-                <td>R = {x | x ∈ cuadrantes registrados}</td>
-                <td>Mapa topográfico</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>QUAD_SECTION</td>
-                <td>SECCIÓN_DEL_CUADRANTE</td>
-                <td>Sección específica dentro del cuadrante.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {NE, NW, SE, SW}</td>
-                <td>R = {x | x ∈ {NE, NW, SE, SW}}</td>
-                <td>Cartografía / Planos de cuadrícula</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>SURFACE_LONGITUDE</td>
-                <td>LONGITUD_DE_LA_SUPERFICIE</td>
-                <td>Coordenadas geográficas del punto de entrada de la superficie.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | −180 ≤ x ≤ 180}</td>
-                <td>R = {x ∈ ℝ | −79.7423 ≤ x ≤ −77.7440}</td>
-                <td>GPS / SIG</td>
-                <td>Grados decimales</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>BOTTOM_HOLE_LONGITUDE</td>
-                <td>LONGITUD_DEL_FONDO_DEL_POZO</td>
-                <td>Ubicación geográfica en el punto final de la superficie.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | −180 ≤ x ≤ 180}</td>
-                <td>R = {x ∈ ℝ | −79.7423 ≤ x ≤ −77.7440}</td>
-                <td>GPS / SIG</td>
-                <td>Grados decimales</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>BOTTOM_HOLE_LATITUDE</td>
-                <td>LATITUD_DEL_FONDO_DEL_POZO</td>
-                <td>Coordenadas geográficas del punto final en la superficie.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | −90 ≤ x ≤ 90}</td>
-                <td>R = {x ∈ ℝ | 42.0060 ≤ x ≤ 42.5167}</td>
-                <td>GPS / SIG</td>
-                <td>Grados decimales</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>LOCATION_1</td>
-                <td>UBICACIÓN_1</td>
-                <td>Referencia textual de la ubicación física.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es una ubicación geográfica textual}</td>
-                <td>R = {x | x ∈ ubicaciones registradas en la base de datos}</td>
-                <td>Descripción de campo / GPS</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>GEOREFERENCE</td>
-                <td>GEORREFERENCIA</td>
-                <td>Datos combinados para representación en sistemas GIS.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es una referencia geográfica}</td>
-                <td>R = {x | x ∈ Datos geoespaciales en la hoja de datos}</td>
-                <td>Sistema GIS</td>
-                <td>Grados decimales</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>MAP_SYMBOL</td>
-                <td>SÍMBOLO_DEL_MAPA</td>
-                <td>Icono gráfico utilizado para representar el pozo en mapas.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Símbolos cartográficos de mapa}</td>
-                <td>R = {x | x ∈ símbolos cartográficos registrados}</td>
-                <td>Cartografía digital</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>WELL_STATUS</td>
-                <td>ESTADO_DEL_POZO</td>
-                <td>Estado operativo actual (ej. activo, inactivo, sellado).</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Ordinal</td>
-                <td>D = {x | x es un estado válido del pozo}</td>
-                <td>R = {AR, PI, DG, DC, DD, CO, AC, SI, IN, TA, PB, PM, PA, TR, RE, CA, VP, EX, RW, NR, UL, UM, UN, Confidential}</td>
-                <td>Reporte operativo</td>
-                <td>No aplica</td>
-                <td>Ordinal</td>
-              </tr>
-              <tr>
-                <td>STATUS_DATE</td>
-                <td>FECHA_DE_ESTADO</td>
-                <td>Día en que se registró el último cambio en la situación operativa.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 28/11/1911 ≤ x ≤ 11/09/2026 }</td>
-                <td>Sistema de monitoreo</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>PERMIT_APPLICATION_DATE</td>
-                <td>FECHA_DE_SOLICITUD_DE_PERMISO</td>
-                <td>Data de la solicitud del permiso de perforación.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 30/06/1966 ≤ x ≤ 31/03/2026 }</td>
-                <td>Registro regulatorio</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>PERMIT_ISSUED_DATE</td>
-                <td>FECHA_DE_EMISIÓN_DEL_PERMISO</td>
-                <td>Momento en que la autoridad otorgó el permiso oficial de ejecución.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 03/02/1956 ≤ x ≤ 01/04/2026 }</td>
-                <td>Entidad reguladora</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>DATE_SPUDDED</td>
-                <td>FECHA_DE_INICIO_DE_LA_PERFORACIÓN</td>
-                <td>Día exacto en que comenzó la perforación física.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 01/01/1870 ≤ x ≤ 17/04/2026 }</td>
-                <td>Reporte de perforación</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>DATE_OF_TOTAL_DEPTH</td>
-                <td>FECHA_DE_PROFUNDIDAD_TOTAL</td>
-                <td>Momento en el que alcanzó el punto más profundo proyectado.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 26/08/1881 ≤ x ≤ 04/08/2026 }</td>
-                <td>Registro técnico</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>DATE_WELL_COMPLETED</td>
-                <td>FECHA_DE_FINALIZACIÓN_DEL_POZO</td>
-                <td>Jornada en la que el pozo quedó listo para entrar en fase de producción.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 12/06/1879 ≤ x ≤ 20/11/2026 }</td>
-                <td>Informe operativo</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>DATE_WELL_PLUGGED</td>
-                <td>FECHA_DE_SELLADO_DEL_POZO</td>
-                <td>Registro de cuándo se realizó el sellado definitivo.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Discreta</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 28/11/1911 ≤ x ≤ 07/04/2026 }</td>
-                <td>Registro de clausura</td>
-                <td>No aplica</td>
-                <td>Intervalo</td>
-              </tr>
-              <tr>
-                <td>DATE_LAST_MODIFIED</td>
-                <td>FECHA_DE_ÚLTIMA_MODIFICACIÓN</td>
-                <td>Última actualización en la base de datos.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Ordinal</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 01/01/1900 ≤ x ≤ 09/04/2026 }</td>
-                <td>Base de datos institucional</td>
-                <td>No aplica</td>
-                <td>Ordinal</td>
-              </tr>
-              <tr>
-                <td>WELL_TYPE</td>
-                <td>TIPO_DE_POZO</td>
-                <td>Clasificación según la función (ej. petróleo, gas, observación o inyección).</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Tipos de pozos}</td>
-                <td>R = {BRINE, GAS, OIL, STORAGE, STRATIGRAPHIC, TEST, WATER, OTHER}</td>
-                <td>Clasificación técnica</td>
-                <td>No aplica</td>
-                <td>Ordinal</td>
-              </tr>
-              <tr>
-                <td>ORIGINAL_WELL_TYPE</td>
-                <td>TIPO_DE_POZO_ORIGINAL</td>
-                <td>Clasificación original del pozo al ser perforado.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x es un tipo original de pozo}</td>
-                <td>R = {BRINE, GAS, OIL, STORAGE, TEST, WATER, OTHER}</td>
-                <td>Registro histórico</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>SIDETRACK</td>
-                <td>DESVÍO</td>
-                <td>Indicador que señala si el pozo presenta una desviación lateral o perforación secundaria durante las operaciones.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {si, no}</td>
-                <td>R = {si, no}</td>
-                <td>Registro de perforación</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>COMPLETION</td>
-                <td>TERMINACIÓN</td>
-                <td>Código de la terminación del pozo.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {si, no}</td>
-                <td>R = {si, no}</td>
-                <td>Informe técnico</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>SLANT</td>
-                <td>INCLINACIÓN</td>
-                <td>Trayectoria del pozo (vertical, direccional u horizontal).</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ {vertical, direccional, horizontal}}</td>
-                <td>R = {vertical, direccional, horizontal}</td>
-                <td>Sistema de perforación</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>PROPOSED_DEPTH_FT</td>
-                <td>LONGITUD_DE_LA_SUPERFICIE_PIES</td>
-                <td>Profundidad proyectada originalmente (en pies).</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | x ≥ 0}</td>
-                <td>R = {x ∈ ℝ | 0 ≤ x ≤ 27,500}</td>
-                <td>Plan de perforación</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>TRUE_VERTICAL_DEPTH_FT</td>
-                <td>PROFUNDIDAD_VERTICAL_REAL_PIES</td>
-                <td>Distancia vertical real desde la superficie al fondo.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | x ≥ 0}</td>
-                <td>R = {x ∈ ℝ | 0 ≤ x ≤ 27,500}</td>
-                <td>Sensor/profundímetro</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>MEASURED_DEPTH_FT</td>
-                <td>PROFUNDIDAD_MEDIDA_PIES</td>
-                <td>Longitud total del trayecto perforado (incluye curvas).</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | x ≥ 0}</td>
-                <td>R = {x ∈ ℝ | 0 ≤ x ≤ 30,000}</td>
-                <td>Instrumentos de perforación</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>KICKOFF_FT</td>
-                <td>PUNTO_DE_INICIO_PIES</td>
-                <td>Profundidad donde se inicia la desviación de un pozo vertical.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | x ≥ 0}</td>
-                <td>R = { x | 0 ≤ x ≤ 9090 }</td>
-                <td>Sistema direccional</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>DRILLED_DEPTH_FT</td>
-                <td>PROFUNDIDAD_PERFORADA_PIES</td>
-                <td>Profundidad final alcanzada durante la perforación.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x ∈ ℝ | x ≥ 0}</td>
-                <td>R = { x | 0 ≤ x ≤ 11680 }</td>
-                <td>Equipo de perforación</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>ELEVATION_FT</td>
-                <td>ELEVACIÓN_PIES</td>
-                <td>Altura del pozo sobre el nivel medio del mar.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x | x ∈ ℝ}</td>
-                <td>R = { x | 3 ≤ x ≤ 2977 }</td>
-                <td>GPS / altímetro</td>
-                <td>Pies (ft)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>PRODUCING_FIELD</td>
-                <td>CAMPO_PRODUCTOR</td>
-                <td>Nombre del campo petrolero.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Nombres de campos petroleros}</td>
-                <td>R = {x | x ∈ campos productores registrados en el dataset}</td>
-                <td>Registro geológico</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>PRODUCING_FORMATION</td>
-                <td>FORMACIÓN_PRODUCTORA</td>
-                <td>Capa geológica de la cual se extrae el recurso.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Formaciones geológicas}</td>
-                <td>R = {x | x ∈ Formaciones geológicas}</td>
-                <td>Estudios geológicos</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>OBJECTIVE_FORMATION</td>
-                <td>FORMACIÓN_OBJETIVO</td>
-                <td>Formación geológica que se busca alcanzar.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Formaciones geológicas objetivo}</td>
-                <td>R = {x | x ∈ Formaciones geológicas objetivo registradas}</td>
-                <td>Plan geológico</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>PERMIT_FEE</td>
-                <td>TARIFA_DE_PERMISO</td>
-                <td>Monto pagado por los derechos de permiso.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x | x ≥ 0}</td>
-                <td>R = { x | 0 ≤ x ≤ 11000 }</td>
-                <td>Sistema financiero</td>
-                <td>Dólares (USD)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>DEPTH_FEE</td>
-                <td>TARIFA_DE_PROFUNDIDAD</td>
-                <td>Tasa pagada basada en la profundidad del pozo.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x | x ≥ 0}</td>
-                <td>R = { x | 0 ≤ x ≤ 10900 }</td>
-                <td>Registro económico</td>
-                <td>Dólares (USD)</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>FINANCIAL_SECURITY</td>
-                <td>SEGURIDAD_FINANCIERA</td>
-                <td>Descripción del tipo de garantía financiera.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {True, False}</td>
-                <td>R = {True, False}</td>
-                <td>Registro regulatorio</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>STATE_LEASE</td>
-                <td>CONTRATO_DE_ARRENDAMIENTO_ESTATAL</td>
-                <td>Identificador del contrato de arrendamiento con el estado.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Identificadores de contratos}</td>
-                <td>R = {x | x ∈ Identificadores de contratos}</td>
-                <td>Registro contractual</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>SPACING</td>
-                <td>ESPACIAMIENTO</td>
-                <td>Regulación de distancia mínima entre pozos.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x describe el tipo de espaciamiento}</td>
-                <td>R = {Conforms to statewide spacing under Title 5, Exempt from Title 5, Exempt - not an oil or gas well, Non-statutory unit under Title 5, Unit established by order prior to August 2, 2005}</td>
-                <td>Regulación petrolera</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>SPACING_ACRES</td>
-                <td>SUPERFICIE_DE_ESPACIAMIENTO_(ACRES)</td>
-                <td>Normativa y superficie en acres que debe haber entre unidades para evitar interferencias.</td>
-                <td><span class="badge cuantitativa">Cuantitativa</span></td>
-                <td>Continua</td>
-                <td>D = {x | x &gt; 0}</td>
-                <td>R = { x | 39.99 ≤ x ≤ 639.94 }</td>
-                <td>Sistema territorial</td>
-                <td>Acres</td>
-                <td>Razón</td>
-              </tr>
-              <tr>
-                <td>INTEGRATION</td>
-                <td>INTEGRACIÓN</td>
-                <td>Estado de la integración de derechos minerales.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Estados de integración de derechos}</td>
-                <td>R = {x | x ∈ Estados de integración de derechos}</td>
-                <td>Registro regulatorio</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
-              <tr>
-                <td>HEARING_DATE</td>
-                <td>FECHA_DE_AUDIENCIA</td>
-                <td>Día de la sesión pública para tratar asuntos legales o disputas.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Ordinal</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 16/05/2006 ≤ x ≤ 08/04/2009 }</td>
-                <td>Entidad reguladora</td>
-                <td>No aplica</td>
-                <td>Ordinal</td>
-              </tr>
-              <tr>
-                <td>DATE_WELL_CONFIDENTIALITY_ENDS</td>
-                <td>FECHA_DE_FINALIZACIÓN_DE_LA_CONFIDENCIALIDAD_DEL_POZO</td>
-                <td>Plazo límite tras el cual los datos técnicos pasan a ser de dominio público.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Ordinal</td>
-                <td>D = {x | x ∈ DD/MM/AAAA}</td>
-                <td>R = { x | 08/09/1916 ≤ x ≤ 17/10/2026 }</td>
-                <td>Sistema administrativo</td>
-                <td>No aplica</td>
-                <td>Ordinal</td>
-              </tr>
-              <tr>
-                <td>CONFIDENTIALITY_CODE</td>
-                <td>CÓDIGO_DE_CONFIDENCIALIDAD</td>
-                <td>Código que define el nivel de reserva de la información.</td>
-                <td><span class="badge cualitativa">Cualitativa</span></td>
-                <td>Nominal</td>
-                <td>D = {x | x ∈ Códigos de nivel de confidencialidad}</td>
-                <td>R = {x | x ∈ {C, N, E, X, …}}</td>
-                <td>Registro institucional</td>
-                <td>No aplica</td>
-                <td>Nominal</td>
-              </tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">IDENTIFICACIÓN Y PROPIEDAD</td></tr>
+              <tr><td>API Well Number</td><td>NÚMERO_DE_POZO_API</td><td><code>api_well</code></td><td>Clave única utilizada por la autoridad para distinguir cada registro de perforación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un identificador API válido }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (47501 valores distintos)</td><td>Sistema regulatorio / base de datos</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>API Hole Number</td><td>NÚMERO_DE_PERFORACIÓN_API</td><td><code>api_hole</code></td><td>Secuencia que distingue cada abertura registrada dentro de una identificación API.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de perforación API }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (43924 valores distintos)</td><td>Registro técnico de perforación</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Well Name</td><td>NOMBRE_DEL_POZO</td><td><code>well_name</code></td><td>Denominación propia asignada a cada instalación registrada.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una cadena de texto que identifica un pozo }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (43907 valores distintos)</td><td>Registro operativo</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Company Name</td><td>NOMBRE_DE_LA_COMPAÑÍA</td><td><code>company</code></td><td>Razón social de la entidad vinculada a las operaciones.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una denominación de empresa }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (2301 valores distintos)</td><td>Registro administrativo</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>NUMERO_POZOS_POR_EMPRESA</td><td>NÚMERO_DE_POZOS_POR_EMPRESA</td><td><code>pozos_empresa</code></td><td>Cantidad de pozos registrados en el mismo grupo de la variable Company Name, calculada mediante el conteo de registros. Se repite para cada pozo del grupo.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Discreta</td><td>D = { x ∈ ℤ | x ≥ 0 }</td><td>R = { x ∈ ℤ | 1 ≤ x ≤ 2644 }</td><td>Conteo de registros mediante procesamiento de datos en RStudio</td><td>Pozos</td><td>Proporción</td></tr>
+              <tr><td>Operator Number</td><td>NÚMERO_DE_OPERADOR</td><td><code>operator</code></td><td>Clave administrativa que identifica a la entidad responsable de las operaciones.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de operador }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (2307 valores distintos)</td><td>Sistema institucional</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>DEC Database Link</td><td>ENLACE_A_LA_BASE_DE_DATOS_DEL_DEC</td><td><code>dec_link</code></td><td>Dirección web que permite consultar el expediente oficial correspondiente.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una URL oficial de consulta }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (47501 valores distintos)</td><td>Base digital institucional</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">UBICACIÓN GEOGRÁFICA Y CARTOGRAFÍA</td></tr>
+              <tr><td>County</td><td>CONDADO</td><td><code>county</code></td><td>División territorial estadounidense donde se localiza la instalación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de condado }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (56 valores distintos)</td><td>Sistema cartográfico/GIS</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>County Code</td><td>CÓDIGO_DEL_CONDADO</td><td><code>county_code</code></td><td>Clave administrativa de la división territorial correspondiente.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de condado }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (55 valores distintos)</td><td>Catálogo oficial</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>NUMERO_POZOS_POR_CONDADO</td><td>NÚMERO_DE_POZOS_POR_CONDADO</td><td><code>pozos_condado</code></td><td>Cantidad de pozos registrados en el mismo grupo de la variable County, calculada mediante el conteo de registros. Se repite para cada pozo del grupo.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Discreta</td><td>D = { x ∈ ℤ | x ≥ 0 }</td><td>R = { x ∈ ℤ | 1 ≤ x ≤ 16451 }</td><td>Conteo de registros mediante procesamiento de datos en RStudio</td><td>Pozos</td><td>Proporción</td></tr>
+              <tr><td>Town</td><td>MUNICIPIO</td><td><code>town</code></td><td>Jurisdicción municipal donde se encuentra la instalación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de municipio }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (523 valores distintos)</td><td>Referencia geográfica</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>NUMERO_POZOS_POR_MUNICIPIO</td><td>NÚMERO_DE_POZOS_POR_MUNICIPIO</td><td><code>pozos_municipio</code></td><td>Cantidad de pozos registrados en el mismo grupo de la variable Town, calculada mediante el conteo de registros. Se repite para cada pozo del grupo.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Discreta</td><td>D = { x ∈ ℤ | x ≥ 0 }</td><td>R = { x ∈ ℤ | 1 ≤ x ≤ 6118 }</td><td>Conteo de registros mediante procesamiento de datos en RStudio</td><td>Pozos</td><td>Proporción</td></tr>
+              <tr><td>Region</td><td>REGIÓN</td><td><code>region</code></td><td>Demarcación territorial de gestión ambiental asignada al registro.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9} }</td><td>R = { x | x ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9} }</td><td>Base geográfica</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Quad</td><td>ZONA_CARTOGRÁFICA</td><td><code>quad</code></td><td>Hoja o área delimitada de un mapa topográfico utilizada para localizar la instalación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de hoja cartográfica }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (434 valores distintos)</td><td>Mapa topográfico</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Quad Section</td><td>SECCIÓN_DE_LA_ZONA_CARTOGRÁFICA</td><td><code>quad_section</code></td><td>Subdivisión identificada mediante una letra dentro de una hoja topográfica.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x ∈ {A, B, C, D, E, F, G, H, I} }</td><td>R = { x | x ∈ {A, B, C, D, E, F, G, H, I} }</td><td>Cartografía / Planos de cuadrícula</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>NUMERO_POZOS_POR_ZONA_CARTOGRAFICA</td><td>NÚMERO_DE_POZOS_POR_ZONA_CARTOGRÁFICA</td><td><code>pozos_zona</code></td><td>Cantidad de pozos registrados en el mismo grupo de la variable Quad, calculada mediante el conteo de registros. Se repite para cada pozo del grupo.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Discreta</td><td>D = { x ∈ ℤ | x ≥ 0 }</td><td>R = { x ∈ ℤ | 1 ≤ x ≤ 6650 }</td><td>Conteo de registros mediante procesamiento de datos en RStudio</td><td>Pozos</td><td>Proporción</td></tr>
+              <tr><td>Surface Longitude</td><td>LONGITUD_GEOGRÁFICA_DE_SUPERFICIE</td><td><code>surf_long</code></td><td>Posición este-oeste del punto de entrada, expresada en grados.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | −180 ≤ x ≤ 180 }</td><td>R = { x ∈ ℝ | -79.76049 ≤ x ≤ -73.387166 }</td><td>GPS / SIG</td><td>Grados decimales</td><td>Intervalo</td></tr>
+              <tr><td>Surface Latitude</td><td>LATITUD_GEOGRÁFICA_DE_SUPERFICIE</td><td><code>surf_lat</code></td><td>Posición norte-sur del punto de entrada, expresada en grados.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | −90 ≤ x ≤ 90 }</td><td>R = { x ∈ ℝ | 40.638662 ≤ x ≤ 44.719337 }</td><td>GPS / SIG</td><td>Grados decimales</td><td>Intervalo</td></tr>
+              <tr><td>Bottom Hole Longitude</td><td>LONGITUD_GEOGRÁFICA_DEL_FONDO_DEL_POZO</td><td><code>bh_long</code></td><td>Posición este-oeste del extremo subterráneo de la trayectoria.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | −180 ≤ x ≤ 180 }</td><td>R = { x ∈ ℝ | -79.76049 ≤ x ≤ -20.536 }</td><td>GPS / SIG</td><td>Grados decimales</td><td>Intervalo</td></tr>
+              <tr><td>Bottom Hole Latitude</td><td>LATITUD_GEOGRÁFICA_DEL_FONDO_DEL_POZO</td><td><code>bh_lat</code></td><td>Posición norte-sur del extremo subterráneo de la trayectoria.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | −90 ≤ x ≤ 90 }</td><td>R = { x ∈ ℝ | 40.638662 ≤ x ≤ 44.719337 }</td><td>GPS / SIG</td><td>Grados decimales</td><td>Intervalo</td></tr>
+              <tr><td>Location 1</td><td>UBICACIÓN_1</td><td><code>location</code></td><td>Par de coordenadas almacenado como texto entre paréntesis.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un par textual (latitud, longitud) }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (45506 valores distintos)</td><td>Descripción de campo / GPS</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Georeference</td><td>GEORREFERENCIA</td><td><code>georef</code></td><td>Representación espacial del punto mediante geometría WKT.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una geometría puntual en formato WKT }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (45506 valores distintos)</td><td>Sistema GIS</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Map Symbol</td><td>SÍMBOLO_DEL_MAPA</td><td><code>map_symbol</code></td><td>Clave gráfica empleada para distinguir categorías en la representación espacial.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de símbolo cartográfico }</td><td>R = { x | x ∈ {CON, DH, DP, GW, GWP, O, OP, OW, OWP, S, SM, SMP, SP} }</td><td>Cartografía digital</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">CRONOLOGÍA Y ESTATUS OPERATIVO</td></tr>
+              <tr><td>Well Status</td><td>ESTADO_DEL_POZO</td><td><code>status</code></td><td>Condición administrativa u operativa registrada por la autoridad competente.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de estado operativo }</td><td>R = { x | x ∈ {AC, AR, CA, CO, Confidential, DC, DD, DG, EX, IN, NR, PA, PB, PI, PM, RE, RW, SI, TA, TR, UL, UM, UN, VP} }</td><td>Reporte operativo</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Status Date</td><td>FECHA_DE_ESTADO</td><td><code>status_date</code></td><td>Momento en que se consignó la condición operativa del registro.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 01/01/1884 ≤ x ≤ 11/09/2027 ∧ x ∈ dataset }</td><td>Sistema de monitoreo</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Permit Application Date</td><td>FECHA_DE_SOLICITUD_DE_PERMISO</td><td><code>permit_app</code></td><td>Momento en que se presentó la petición de autorización.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 24/01/1933 ≤ x ≤ 18/11/2026 ∧ x ∈ dataset }</td><td>Registro regulatorio</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Permit Issued Date</td><td>FECHA_DE_EMISIÓN_DEL_PERMISO</td><td><code>permit_issue</code></td><td>Momento en que la autoridad concedió la autorización solicitada.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 17/07/1953 ≤ x ≤ 17/11/2026 ∧ x ∈ dataset }</td><td>Entidad reguladora</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date Spudded</td><td>FECHA_DE_INICIO_DE_LA_PERFORACIÓN</td><td><code>spud_date</code></td><td>Momento en que comenzó la ejecución de los trabajos con la barrena.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 01/01/1864 ≤ x ≤ 18/11/2026 ∧ x ∈ dataset }</td><td>Reporte de perforación</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date of Total Depth</td><td>FECHA_DE_PROFUNDIDAD_TOTAL</td><td><code>total_depth_date</code></td><td>Momento en que se alcanzó la distancia final de la trayectoria.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 26/08/1881 ≤ x ≤ 17/11/2026 ∧ x ∈ dataset }</td><td>Registro técnico</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date Well Completed</td><td>FECHA_DE_COMPLETACIÓN_DEL_POZO</td><td><code>completion_date</code></td><td>Momento en que terminaron las tareas de acondicionamiento para el uso previsto.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 01/01/1864 ≤ x ≤ 22/12/2026 ∧ x ∈ dataset }</td><td>Informe operativo</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date Well Plugged</td><td>FECHA_DE_TAPONAMIENTO_DEL_POZO</td><td><code>plugged_date</code></td><td>Momento en que se ejecutó el cierre mediante barreras de aislamiento.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 01/01/1884 ≤ x ≤ 19/11/2026 ∧ x ∈ dataset }</td><td>Registro de clausura</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date Last Modified</td><td>FECHA_DE_ÚLTIMA_MODIFICACIÓN</td><td><code>last_modified</code></td><td>Momento de la actualización más reciente del expediente digital.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha y hora válidas }</td><td>R = { x ∈ D | 01/01/1900 00:00:00 ≤ x ≤ 19/11/2026 13:15:28 ∧ x ∈ dataset }</td><td>Registro de actualización de la base de datos</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">CARACTERÍSTICAS TÉCNICAS Y PERFORACIÓN</td></tr>
+              <tr><td>Well Type</td><td>TIPO_DE_POZO</td><td><code>well_type</code></td><td>Categoría técnica asignada según el uso o propósito de la instalación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de tipo de pozo }</td><td>R = { x | x ∈ {BR, Confidential, DH, DS, DW, GD, GE, GW, IW, LP, MB, MM, MS, NL, OD, OE, OW, SG, ST, TH} }</td><td>Clasificación técnica</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Original Well Type</td><td>TIPO_DE_POZO_ORIGINAL</td><td><code>original_type</code></td><td>Categoría técnica asignada inicialmente antes de eventuales modificaciones.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de tipo original de pozo }</td><td>R = { x | x ∈ {BR, DS, GD, GE, GW, IG, IW, LP, MB, MM, MS, NL, OD, OE, OW, SG, ST, TH} }</td><td>Registro histórico</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Sidetrack</td><td>DESVÍO_LATERAL_DEL_POZO</td><td><code>sidetrack</code></td><td>Código numérico que distingue una trayectoria secundaria respecto de la principal.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código entero no negativo de trayectoria }</td><td>R = { x | x ∈ {0, 1, 2, 3, 4} }</td><td>Registro de perforación</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Completion</td><td>COMPLETACIÓN_DEL_POZO</td><td><code>completion</code></td><td>Código numérico que distingue registros de acondicionamiento dentro de una perforación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código entero no negativo de completación }</td><td>R = { x | x ∈ {0, 1, 2, 3, 4, 9} }</td><td>Informe técnico</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Slant</td><td>INCLINACIÓN</td><td><code>slant</code></td><td>Categoría de orientación de la trayectoria, como vertical, horizontal o direccional.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x ∈ {Vertical, Directional, Horizontal} }</td><td>R = { x | x ∈ {Directional, Horizontal, Vertical} }</td><td>Sistema de perforación</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Proposed Depth, ft</td><td>PROFUNDIDAD_PROPUESTA_PIES</td><td><code>proposed_depth</code></td><td>Distancia estimada que se prevé alcanzar durante las operaciones.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 13450 }</td><td>Plan de perforación</td><td>Pies (ft)</td><td>Proporción</td></tr>
+              <tr><td>True Vertical Depth, ft</td><td>PROFUNDIDAD_VERTICAL_REAL_PIES</td><td><code>tvd</code></td><td>Separación vertical entre la referencia de superficie y el punto subterráneo alcanzado.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 11953 }</td><td>Sensor/profundímetro</td><td>Pies (ft)</td><td>Proporción</td></tr>
+              <tr><td>Measured Depth, ft</td><td>PROFUNDIDAD_MEDIDA_PIES</td><td><code>measured_depth</code></td><td>Distancia acumulada a lo largo de la trayectoria desde su punto de referencia.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 15921 }</td><td>Instrumentos de perforación</td><td>Pies (ft)</td><td>Proporción</td></tr>
+              <tr><td>Kickoff, ft</td><td>PUNTO_DE_INICIO_PIES</td><td><code>kickoff_depth</code></td><td>Distancia desde la referencia hasta el comienzo del cambio de dirección.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 11800 }</td><td>Sistema direccional</td><td>Pies (ft)</td><td>Proporción</td></tr>
+              <tr><td>Drilled Depth, ft</td><td>PROFUNDIDAD_PERFORADA_PIES</td><td><code>drilled_depth</code></td><td>Distancia alcanzada por la barrena durante las operaciones.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 15795 }</td><td>Equipo de perforación</td><td>Pies (ft)</td><td>Proporción</td></tr>
+              <tr><td>Elevation, ft</td><td>ELEVACIÓN_PIES</td><td><code>elevation</code></td><td>Altura del punto de referencia respecto al nivel medio del mar.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ }</td><td>R = { x ∈ ℝ | 3 ≤ x ≤ 3500 }</td><td>GPS / altímetro</td><td>Pies (ft)</td><td>Intervalo</td></tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">GEOLOGÍA Y PRODUCCIÓN</td></tr>
+              <tr><td>Producing Field</td><td>CAMPO_PRODUCTOR</td><td><code>field</code></td><td>Área geológica o agrupación de yacimientos asociada a la extracción.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de campo productor }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (353 valores distintos)</td><td>Registro geológico</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Producing Formation</td><td>FORMACIÓN_PRODUCTORA</td><td><code>prod_formation</code></td><td>Unidad estratigráfica de la cual se obtienen hidrocarburos u otros fluidos.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de formación productora }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (80 valores distintos)</td><td>Estudios geológicos</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Objective Formation</td><td>FORMACIÓN_OBJETIVO</td><td><code>obj_formation</code></td><td>Unidad estratigráfica que se pretende alcanzar con la perforación.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un nombre de formación objetivo }</td><td>R = { x | x ∈ D ∧ x ∈ dataset } (66 valores distintos)</td><td>Plan geológico</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td colspan="11" style="text-align:left;font-weight:700;letter-spacing:0.06em;background:rgba(243,159,90,0.15);">ASPECTOS LEGALES, FINANCIEROS Y PRIVACIDAD</td></tr>
+              <tr><td>Permit Fee</td><td>TARIFA_DE_PERMISO</td><td><code>permit_fee</code></td><td>Importe monetario asociado al trámite de autorización.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 11000 }</td><td>Sistema financiero</td><td>Dólares (USD)</td><td>Proporción</td></tr>
+              <tr><td>Depth Fee</td><td>TARIFA_DE_PROFUNDIDAD</td><td><code>depth_fee</code></td><td>Importe monetario asociado al criterio regulatorio de distancia perforada.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 10900 }</td><td>Registro económico</td><td>Dólares (USD)</td><td>Proporción</td></tr>
+              <tr><td>Financial Security</td><td>GARANTÍA_FINANCIERA</td><td><code>financial_security</code></td><td>Indicador verdadero/falso sobre la existencia de una garantía exigida por la autoridad.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x ∈ {True, False} }</td><td>R = { x | x ∈ {False, True} }</td><td>Registro regulatorio</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>State Lease</td><td>CONTRATO_DE_ARRENDAMIENTO_ESTATAL</td><td><code>state_lease</code></td><td>Clave de la modalidad de tenencia o concesión vinculada a terrenos públicos.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es un código de arrendamiento estatal }</td><td>R = { x | x ∈ {NA, SD, SO, SP, ST, UD, UO, UP, UT} }</td><td>Registro contractual</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Spacing</td><td>ESPACIAMIENTO</td><td><code>spacing</code></td><td>Condición normativa aplicable a la distribución territorial de instalaciones.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una categoría normativa de espaciamiento }</td><td>R = { x | x ∈ {Conforms to statewide spacing under Title 5, Established unit, infill well, Exempt - not an oil or gas well, Exempt from Title 5; complies with 6 NYCRR 553.1(a), Exempt from Title 5; variance needed from 6 NYCRR 533.1(a), Non-statutory unit under Title 5; conforms to policy objectives, Non-statutory unit under Title 5; review in progress, Unit established by order prior to August 2, 2005} }</td><td>Regulación petrolera</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Spacing Acres</td><td>SUPERFICIE_DE_ESPACIAMIENTO_ACRES</td><td><code>spacing_acres</code></td><td>Extensión territorial asociada a la unidad regulatoria, expresada en acres.</td><td><span class="badge cuantitativa">Cuantitativa</span></td><td>Continua</td><td>D = { x ∈ ℝ | x ≥ 0 }</td><td>R = { x ∈ ℝ | 0 ≤ x ≤ 691.78 }</td><td>Sistema territorial</td><td>Acres</td><td>Proporción</td></tr>
+              <tr><td>Integration</td><td>INTEGRACIÓN</td><td><code>integration</code></td><td>Situación administrativa relativa a la agrupación de intereses sobre recursos del subsuelo.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una categoría administrativa de integración }</td><td>R = { x | x ∈ {Integration order issued, Integration order pending, No integration order required, Referred to Office of Hearings and Mediation Services} }</td><td>Registro regulatorio</td><td>Ninguna</td><td>Nominal</td></tr>
+              <tr><td>Hearing Date</td><td>FECHA_DE_AUDIENCIA</td><td><code>hearing_date</code></td><td>Momento programado para una sesión formal ante la autoridad.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 29/08/2002 ≤ x ≤ 12/12/2012 ∧ x ∈ dataset }</td><td>Entidad reguladora</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Date Well Confidentiality Ends</td><td>FECHA_DE_FINALIZACIÓN_DE_LA_CONFIDENCIALIDAD_DEL_POZO</td><td><code>confidentiality_end</code></td><td>Momento en que concluye la restricción de divulgación del expediente.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Ordinal</td><td>D = { x | x es una fecha válida del calendario }</td><td>R = { x ∈ D | 08/09/1916 ≤ x ≤ 18/05/2027 ∧ x ∈ dataset }</td><td>Sistema administrativo</td><td>Ninguna</td><td>Ordinal</td></tr>
+              <tr><td>Confidentiality Code</td><td>CÓDIGO_DE_CONFIDENCIALIDAD</td><td><code>confidentiality_code</code></td><td>Categoría administrativa que expresa la condición de reserva o divulgación de información.</td><td><span class="badge cualitativa">Cualitativa</span></td><td>Nominal</td><td>D = { x | x es una categoría de confidencialidad }</td><td>R = { x | x ∈ {Application Received or Permit Issued, Initial 6-month Period, Pre-1989 Well (N/A), Released} }</td><td>Registro institucional</td><td>Ninguna</td><td>Nominal</td></tr>
             </tbody>
           </table>
         </div>
@@ -1009,98 +455,134 @@
 
         <div class="variables-grupo">
           <h3>Variables Cualitativas</h3>
-          
+
           <h4>Nominales</h4>
           <div class="rpubs-grid">
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>CONDADO</h3>
-              <p>Análisis cualitativo nominal por condado en el Estado de Nueva York.</p>
-              <a href="https://rpubs.com/jennycord/c0UNTY" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>NOMBRE DE LA COMPAÑÍA</h3>
+              <p>Reporte descriptivo de la variable nombre de la compañía.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_company_name" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>MUNICIPIOS</h3>
-              <p>Distribución cualitativa nominal por municipios.</p>
-              <a href="https://rpubs.com/jennycord/town_" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>CONDADO</h3>
+              <p>Reporte descriptivo de la variable condado.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_condado" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>MUNICIPIO</h3>
+              <p>Reporte descriptivo de la variable municipio.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_town" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>REGIÓN</h3>
-              <p>Clasificación regional de pozos regulados.</p>
-              <a href="https://rpubs.com/jennycord/region_" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable región.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_region" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>CUADRANTE</h3>
-              <p>Ubicación por cuadrantes de mapa.</p>
-              <a href="https://rpubs.com/jennycord/quad_" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>ZONA CARTOGRÁFICA</h3>
+              <p>Reporte descriptivo de la variable zona cartográfica.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_quad" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>TIPO DE POZO</h3>
-              <p>Clasificación según la función técnica del pozo.</p>
-              <a href="https://rpubs.com/jennycord/quad_sectionquad_sectio" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>SECCIÓN DE LA ZONA CARTOGRÁFICA</h3>
+              <p>Reporte descriptivo de la variable sección de la zona cartográfica.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_quad_section" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>SECCIÓN DEL CUADRANTE</h3>
-              <p>Subdivisión de cuadrante cartográfico.</p>
-              <a href="https://rpubs.com/jennycord/map_symbol_" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>SÍMBOLO DEL MAPA</h3>
+              <p>Reporte descriptivo de la variable símbolo del mapa.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_map_symbol" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>TERMINACIÓN</h3>
-              <p>Tipo de terminación física registrada.</p>
-              <a href="https://rpubs.com/jennycord/1447274" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>ESTADO DEL POZO</h3>
+              <p>Reporte descriptivo de la variable estado del pozo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_well_status" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>TIPO DEL POZO</h3>
+              <p>Reporte descriptivo de la variable tipo del pozo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_well_type" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>TIPO ORIGINAL DEL POZO</h3>
+              <p>Reporte descriptivo de la variable tipo original del pozo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_original_well_type" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>DESVÍO LATERAL DEL POZO</h3>
+              <p>Reporte descriptivo de la variable desvío lateral del pozo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_sidetrack" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>COMPLETACIÓN DEL POZO</h3>
+              <p>Reporte descriptivo de la variable completación del pozo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_completion" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>INCLINACIÓN</h3>
-              <p>Dirección e inclinación del pozo.</p>
-              <a href="https://rpubs.com/jennycord/slant" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable inclinación.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_slant" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>CAMPO PRODUCTOR</h3>
-              <p>Campo petrolífero o gasífero asignado.</p>
-              <a href="https://rpubs.com/jennycord/producing_field" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable campo productor.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_producing_field" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>FORMACIÓN PRODUCTORA</h3>
-              <p>Formación geológica en explotación.</p>
-              <a href="https://rpubs.com/jennycord/producing_formation" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable formación productora.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_producing_formation" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>FORMACIÓN OBJETIVOS</h3>
-              <p>Formaciones geológicas objetivo de perforación.</p>
-              <a href="https://rpubs.com/jennycord/formaciones_obj" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>FORMACIÓN OBJETIVO</h3>
+              <p>Reporte descriptivo de la variable formación objetivo.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_objective_formation" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>SEGURIDAD FINANCIERA</h3>
-              <p>Estatus de cobertura y garantía financiera.</p>
-              <a href="https://rpubs.com/jennycord/financial_security" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>GARANTÍA FINANCIERA</h3>
+              <p>Reporte descriptivo de la variable garantía financiera.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_financial_security" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Nominal</span>
+              <h3>CONTRATO DE ARRENDAMIENTO ESTATAL</h3>
+              <p>Reporte descriptivo de la variable contrato de arrendamiento estatal.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_state_lease" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>ESPACIAMIENTO</h3>
-              <p>Normativa de espaciamiento regulatorio.</p>
-              <a href="https://rpubs.com/jennycord/spacing" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable espaciamiento.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_spacing" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
               <h3>INTEGRACIÓN</h3>
-              <p>Estado de los acuerdos de integración.</p>
-              <a href="https://rpubs.com/jennycord/integration" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable integración.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_integration" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Nominal</span>
-              <h3>SÍMBOLOS DEL MAPA</h3>
-              <p>Clasificación de simbología cartográfica.</p>
-              <a href="https://rpubs.com/jennycord/map_symbol_" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>CÓDIGO DE CONFIDENCIALIDAD</h3>
+              <p>Reporte descriptivo de la variable código de confidencialidad.</p>
+              <a href="https://rpubs.com/jennycord/dscpt_confidentiality_code" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
           </div>
 
@@ -1108,63 +590,15 @@
           <div class="rpubs-grid">
             <article class="rpub-card">
               <span class="mini-etiqueta">Ordinal</span>
-              <h3>ESTADO DEL POZO</h3>
-              <p>Estatus operativo del pozo.</p>
-              <a href="https://rpubs.com/eduloayza41/1447339" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD DEL POZO</h3>
+              <p>Reporte descriptivo de la variable profundidad del pozo.</p>
+              <a href="https://rpubs.com/Esneider/1481601" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Ordinal</span>
-              <h3>FECHA DE AUDIENCIA</h3>
-              <p>Registro temporal de audiencias regulatorias.</p>
-              <a href="https://rpubs.com/Dally/1447630" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>CONFIDENCIALIDAD DEL POZO</h3>
-              <p>Fecha de finalización de confidencialidad.</p>
-              <a href="https://rpubs.com/Dally/1447629" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>FECHA DE ESTADO</h3>
-              <p>Fecha de actualización de estado.</p>
-              <a href="https://rpubs.com/eduloayza41/1448864" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>SOLICITUD DE PERMISO</h3>
-              <p>Fecha de ingreso de la solicitud.</p>
-              <a href="https://rpubs.com/Dally/1447623" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>EMISIÓN DEL PERMISO</h3>
-              <p>Fecha de otorgamiento del permiso.</p>
-              <a href="https://rpubs.com/Dally/1447621" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>INICIO DE PERFORACIÓN</h3>
-              <p>Fecha de inicio de la perforación.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447535" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>PROFUNDIDAD TOTAL</h3>
-              <p>Fecha en que alcanzó la profundidad final.</p>
-              <a href="https://rpubs.com/Dally/1447626" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>FINALIZACIÓN DEL POZO</h3>
-              <p>Fecha de término de perforación.</p>
-              <a href="https://rpubs.com/Dally/1447627" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Ordinal</span>
-              <h3>SELLADO DEL POZO</h3>
-              <p>Fecha de sellado o abandono oficial.</p>
-              <a href="https://rpubs.com/Dally/1447628" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>ÉPOCA DE TERMINACIÓN</h3>
+              <p>Reporte descriptivo de la variable época de terminación.</p>
+              <a href="https://rpubs.com/Esneider/1481604" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
           </div>
         </div>
@@ -1176,75 +610,81 @@
           <div class="rpubs-grid">
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>PUNTO DE INICIO (PIES)</h3>
-              <p>Profundidad donde se inicia la desviación del pozo.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447535" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>ELEVACIÓN</h3>
+              <p>Reporte descriptivo de la variable elevación.</p>
+              <a href="https://rpubs.com/Estarmi/1481545" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>ELEVACIÓN EN PIES</h3>
-              <p>Altura del pozo sobre el nivel del mar en pies.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447536" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD VERTICAL VERDADERA</h3>
+              <p>Reporte descriptivo de la variable profundidad vertical verdadera.</p>
+              <a href="https://rpubs.com/Estarmi/1481546" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>PROFUNDIDAD PERFORADA (PIES)</h3>
-              <p>Medición continua de pies perforados.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447561" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD MEDIDA</h3>
+              <p>Reporte descriptivo de la variable profundidad medida.</p>
+              <a href="https://rpubs.com/Estarmi/1481547" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>PROFUNDIDAD MEDIDA (PIES)</h3>
-              <p>Longitud total medida del trayecto.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447565" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Continua</span>
-              <h3>PROFUNDIDAD VERTICAL REAL</h3>
-              <p>Distancia vertical verdadera en pies.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447567" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Continua</span>
-              <h3>LONGITUD DE SUPERFICIE</h3>
-              <p>Proyección de superficie del pozo.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447882" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD PERFORADA</h3>
+              <p>Reporte descriptivo de la variable profundidad perforada.</p>
+              <a href="https://rpubs.com/Estarmi/1481548" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
               <h3>TARIFA DE PERMISO</h3>
-              <p>Costo administrativo del permiso.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447570" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <p>Reporte descriptivo de la variable tarifa de permiso.</p>
+              <a href="https://rpubs.com/Estarmi/1481549" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>TARIFA DE PROFUNDIDAD</h3>
-              <p>Arancel en dólares por profundidad.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447572" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>TARIFA POR PROFUNDIDAD</h3>
+              <p>Reporte descriptivo de la variable tarifa por profundidad.</p>
+              <a href="https://rpubs.com/Estarmi/1481550" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>SUPERFICIE ESPACIAMIENTO</h3>
-              <p>Área en acres de espaciamiento.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447577" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD PROPUESTA</h3>
+              <p>Reporte descriptivo de la variable profundidad propuesta.</p>
+              <a href="https://rpubs.com/Estarmi/1481551" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>LONGITUD DE SUPERFICIE</h3>
-              <p>Extensión longitudinal en superficie.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447882" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>PROFUNDIDAD DE DESVÍO</h3>
+              <p>Reporte descriptivo de la variable profundidad de desvío.</p>
+              <a href="https://rpubs.com/Estarmi/1481552" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>LONGITUD DEL FONDO</h3>
-              <p>Coordenada de longitud del fondo del pozo.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447883" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>LATITUD SUPERFICIAL</h3>
+              <p>Reporte descriptivo de la variable latitud superficial.</p>
+              <a href="https://rpubs.com/Estarmi/1481553" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
             <article class="rpub-card">
               <span class="mini-etiqueta">Continua</span>
-              <h3>LATITUD DEL FONDO</h3>
-              <p>Coordenada de latitud del fondo del pozo.</p>
-              <a href="https://rpubs.com/Jennifer_oyasa/1447884" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>LONGITUD SUPERFICIAL</h3>
+              <p>Reporte descriptivo de la variable longitud superficial.</p>
+              <a href="https://rpubs.com/Estarmi/1481554" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Continua</span>
+              <h3>LATITUD DEL FONDO DEL POZO</h3>
+              <p>Reporte descriptivo de la variable latitud del fondo del pozo.</p>
+              <a href="https://rpubs.com/Estarmi/1481555" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Continua</span>
+              <h3>LONGITUD DEL FONDO DEL POZO</h3>
+              <p>Reporte descriptivo de la variable longitud del fondo del pozo.</p>
+              <a href="https://rpubs.com/Estarmi/1481556" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+            </article>
+            <article class="rpub-card">
+              <span class="mini-etiqueta">Continua</span>
+              <h3>SUPERFICIE DE ESPACIAMIENTO</h3>
+              <p>Reporte descriptivo de la variable superficie de espaciamiento.</p>
+              <a href="https://rpubs.com/Estarmi/1481557" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
             </article>
           </div>
 
@@ -1252,34 +692,14 @@
           <div class="rpubs-grid">
             <article class="rpub-card">
               <span class="mini-etiqueta">Discreta</span>
-              <h3>DÉCADA DE FINALIZACIÓN</h3>
-              <p>Agrupación histórica por décadas de cierre.</p>
-              <a href="https://rpubs.com/eduloayza41/1447865" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Discreta</span>
-              <h3>MES DE FINALIZACIÓN</h3>
-              <p>Mes del año de término operacional.</p>
-              <a href="https://rpubs.com/eduloayza41/1447862" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Discreta</span>
-              <h3>DESVÍO</h3>
-              <p>Medida discreta de desvíos en pozo.</p>
-              <a href="https://rpubs.com/eduloayza41/1447873" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
-            </article>
-            <article class="rpub-card">
-              <span class="mini-etiqueta">Discreta</span>
-              <h3>DÍA FINALIZACIÓN CORREGIDO</h3>
-              <p>Día ajustado de término de obra.</p>
-              <a href="https://rpubs.com/Dally/1447493" class="btn-link" target="_blank" rel="noopener">Ver reporte</a>
+              <h3>Próximamente</h3>
+              <p>Los reportes de variables discretas se publicarán próximamente.</p>
             </article>
           </div>
         </div>
       </section>
 
     </div>
-
 
     <div id="seccion-inferencial" class="pantalla">
       <section class="subhero" style="background-image: url('img/img22.jpeg');">
@@ -1300,7 +720,7 @@
 
         <div class="variables-grupo">
           <h3>Variables Cualitativas</h3>
-          
+
           <h4>Ordinales</h4>
           <div class="rpubs-grid">
             <article class="rpub-card">
@@ -1421,7 +841,6 @@
         </div>
       </section>
     </div>
-
 
     <div id="seccion-regresion" class="pantalla">
       <section class="subhero" style="background-image: url('img/img4.jpeg');">
@@ -1554,7 +973,6 @@
       </section>
     </div>
 
-
     <div id="seccion-machine" class="pantalla">
       <section class="subhero" style="background-image: url('img/img3.jpeg');">
         <div class="subhero-overlay"></div>
@@ -1564,7 +982,6 @@
           <p>Algoritmos predictivos, clasificación avanzada y modelos de aprendizaje automático.</p>
         </div>
       </section>
-
 
       <section class="objetivos-editorial section-box">
         <div class="section-head center" style="margin-bottom: 40px; text-align: center;">
@@ -1579,7 +996,7 @@
               En la industria petrolera, estimar la profundidad de los pozos es un reto por la no linealidad y el desbalance en los datos históricos. Para superar estas limitaciones, se utiliza Machine Learning mediante redes neuronales profundas y perceptrones multicapa procesando variables geográficas y temporales clave. Este enfoque permite optimizar la planificación técnica y mejorar la precisión en las estimaciones.
             </p>
           </article>
-          
+
           <article class="bloque-principal" style="margin-bottom: 2.5rem;">
             <span class="objetivo-kicker">02 · Propósito</span>
             <h2>Objetivos</h2>
@@ -1639,50 +1056,40 @@
         </div>
 
         <div style="display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 8px; margin-bottom: 0;">
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-book-open"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">01</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">CARGAR<br>LIBRERÍAS</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-database"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">02</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">CARGAR<br>DATA SET</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-cog"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">03</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">PROCESAMIENTO<br>DE DATOS</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-chart-pie"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">04</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">DIVISIÓN<br>DE DATOS</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-cube"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">05</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">MODELO</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
         </div>
 
         <div style="display:flex; justify-content:flex-end; padding-right: calc(50% - 340px); margin: 4px 0;">
@@ -1690,54 +1097,42 @@
         </div>
 
         <div style="display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 8px; flex-direction: row-reverse;">
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-brain"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">06</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">ENTRENAMIENTO</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;transform:rotate(180deg);"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-chart-line"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">07</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">PREDICCIONES</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;transform:rotate(180deg);"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-clipboard-check"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">08</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">EVALUACIÓN</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;transform:rotate(180deg);"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-chart-bar"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">09</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">VISUALIZACIÓN<br>RESULTADOS</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
           <i class="fas fa-arrow-right" style="color:#f7f8fa;font-size:1rem;opacity:0.7;flex-shrink:0;transform:rotate(180deg);"></i>
-
           <div style="background:#0B1120; border:1px solid #1e293b; border-radius:14px; padding:22px 14px 18px; width:130px; min-width:110px; text-align:center; display:flex; flex-direction:column; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.4);">
             <div style="width:46px;height:46px;border-radius:50%;border:1.5px solid #F39F5A;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#F39F5A;margin-bottom:10px;"><i class="fas fa-bullseye"></i></div>
             <div style="font-size:1.9rem;font-weight:800;color:#F39F5A;line-height:1;">10</div>
             <div style="font-size:0.68rem;font-weight:700;color:#f7f8fa;text-transform:uppercase;letter-spacing:0.05em;margin:8px 0 10px;line-height:1.35;">CONCLUSIÓN</div>
             <div style="width:26px;height:3px;background:linear-gradient(90deg,#F39F5A,#AE445A);border-radius:2px;"></div>
           </div>
-
         </div>
       </section>
-
-
 
       <section class="section-box">
         <div class="section-head">
@@ -1746,7 +1141,7 @@
         </div>
 
         <div class="regresion-grid">
-          
+
           <article class="regresion-card ml-card">
             <div class="regresion-header">
               <div class="regresion-icon-box">
@@ -1765,8 +1160,6 @@
               <i class="fab fa-python"></i> Abrir en Google Colab
             </a>
           </article>
-
-
 
           <article class="regresion-card ml-card">
             <div class="regresion-header">
@@ -1832,7 +1225,7 @@
 
       <section class="section-box" style="padding-top: 0; padding-bottom: 20px;">
         <div class="rf-diagram-container">
-          
+
           <div class="rf-diagram-header">
             <span class="rf-diagram-tag">Diagrama de Arquitectura</span>
             <h3>Arquitectura Conceptual de Random Forest (Funcionamiento Interno)</h3>
@@ -1840,22 +1233,14 @@
           </div>
 
           <div class="rf-steps-bar">
-            <div class="rf-step-title">
-              <span class="rf-step-num">1</span> ENTRADA DE DATOS
-            </div>
-            <div class="rf-step-title">
-              <span class="rf-step-num">2</span> MUESTREO (BOOTSTRAP)
-            </div>
-            <div class="rf-step-title">
-              <span class="rf-step-num">3</span> BOSQUE DE ÁRBOLES
-            </div>
-            <div class="rf-step-title">
-              <span class="rf-step-num">4</span> AGREGACIÓN FINAL
-            </div>
+            <div class="rf-step-title"><span class="rf-step-num">1</span> ENTRADA DE DATOS</div>
+            <div class="rf-step-title"><span class="rf-step-num">2</span> MUESTREO (BOOTSTRAP)</div>
+            <div class="rf-step-title"><span class="rf-step-num">3</span> BOSQUE DE ÁRBOLES</div>
+            <div class="rf-step-title"><span class="rf-step-num">4</span> AGREGACIÓN FINAL</div>
           </div>
 
           <div class="rf-flow-grid">
-            
+
             <div class="rf-col rf-col-1">
               <div>
                 <div class="rf-col-head">
@@ -1892,34 +1277,16 @@
                 <div class="rf-subsets-list">
                   <div class="rf-subset-card">
                     <strong>Subconjunto 1 (Bootstrap 1)</strong>
-                    <div class="rf-dots-row">
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-o"></span>
-                      <span class="rf-dot rf-dot-b"></span>
-                      <span class="rf-dot rf-dot-g"></span>
-                      <span class="rf-dot rf-dot-p"></span>
-                    </div>
+                    <div class="rf-dots-row"><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-o"></span><span class="rf-dot rf-dot-b"></span><span class="rf-dot rf-dot-g"></span><span class="rf-dot rf-dot-p"></span></div>
                   </div>
                   <div class="rf-subset-card">
                     <strong>Subconjunto 2 (Bootstrap 2)</strong>
-                    <div class="rf-dots-row">
-                      <span class="rf-dot rf-dot-b"></span>
-                      <span class="rf-dot rf-dot-g"></span>
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-o"></span>
-                      <span class="rf-dot rf-dot-b"></span>
-                    </div>
+                    <div class="rf-dots-row"><span class="rf-dot rf-dot-b"></span><span class="rf-dot rf-dot-g"></span><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-o"></span><span class="rf-dot rf-dot-b"></span></div>
                   </div>
                   <div style="text-align: center; color: #a855f7; font-weight: bold; margin: 2px 0;">⋮</div>
                   <div class="rf-subset-card">
                     <strong>Subconjunto B (Bootstrap B)</strong>
-                    <div class="rf-dots-row">
-                      <span class="rf-dot rf-dot-o"></span>
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-g"></span>
-                      <span class="rf-dot rf-dot-b"></span>
-                      <span class="rf-dot rf-dot-o"></span>
-                    </div>
+                    <div class="rf-dots-row"><span class="rf-dot rf-dot-o"></span><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-g"></span><span class="rf-dot rf-dot-b"></span><span class="rf-dot rf-dot-o"></span></div>
                   </div>
                 </div>
               </div>
@@ -1987,12 +1354,7 @@
                   <div class="rf-agg-block">
                     <div class="rf-agg-type"><i class="fas fa-tags"></i> Si es Clasificación</div>
                     <div class="rf-agg-sub">Votación Mayoritaria (Majority Vote)</div>
-                    <div class="rf-dots-row" style="margin: 6px 0;">
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-p"></span>
-                      <span class="rf-dot rf-dot-o"></span>
-                    </div>
+                    <div class="rf-dots-row" style="margin: 6px 0;"><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-p"></span><span class="rf-dot rf-dot-o"></span></div>
                     <div class="rf-final-res" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2)); border-color: rgba(168, 85, 247, 0.5);">
                       <i class="fas fa-arrow-down" style="display:block; margin-bottom: 2px;"></i>
                       Clase Final Predicha (Tipo Pozo)
@@ -2084,7 +1446,6 @@
 
     </div>
 
-
     <div id="seccion-nosotros" class="pantalla">
       <section class="subhero" style="background-image: url('img/img1.jpeg');">
         <div class="subhero-overlay"></div>
@@ -2105,12 +1466,12 @@
         <div class="personas-grid">
           <article class="persona-card">
             <div class="persona-foto">
-              <img src="img/dallyana.jpg" alt="Dallyana Lozano" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <img src="img/estalin.jpg" alt="Estalin Echeverría" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="persona-fallback"><i class="fas fa-user"></i></div>
             </div>
-            <h3>Dallyana Lozano</h3>
+            <h3>Estalin Echeverría</h3>
             <p class="persona-rol">Estudiante FIGEMPA</p>
-            <a href="https://drive.google.com/file/d/1XHZLb9Tr8P6VH2MKlGyGCgbfcfBuOcoN/view?usp=drive_link" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
+            <a href="https://drive.google.com/file/d/1-zydjqN0nl55kxvX69ZjhiiudvTcbjuO/view?usp=sharing" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
           </article>
 
           <article class="persona-card">
@@ -2120,7 +1481,7 @@
             </div>
             <h3>Jennifer Cordones</h3>
             <p class="persona-rol">Estudiante FIGEMPA</p>
-            <a href="https://drive.google.com/file/d/1oZnNfFaRwI6ih414KdMLGboDdC6pLe8E/view?usp=drive_link" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
+            <a href="https://drive.google.com/file/d/139-KXGmbmyIYEqGcmZ5kqwRSWHNL5j2g/view?usp=sharing" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
           </article>
 
           <article class="persona-card">
@@ -2142,10 +1503,19 @@
             <p class="persona-rol">Estudiante FIGEMPA</p>
             <a href="https://drive.google.com/file/d/1SdVihcfT9AsxM98gap0iS8w0TfX84QnH/view?usp=drive_link" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
           </article>
+
+          <article class="persona-card">
+            <div class="persona-foto">
+              <img src="img/esneider.jpg" alt="Esneider Imba" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="persona-fallback"><i class="fas fa-user"></i></div>
+            </div>
+            <h3>Esneider Imba</h3>
+            <p class="persona-rol">Estudiante FIGEMPA</p>
+            <a href="https://drive.google.com/file/d/1lpPzmwBoe5y59SiS5UMXqpskP8XJWCQo/view?usp=sharing" target="_blank" rel="noopener" class="btn-link"><i class="fas fa-file-lines"></i> Ver CV</a>
+          </article>
         </div>
       </section>
     </div>
-
 
     <div id="seccion-herramientas" class="pantalla">
       <section class="subhero" style="background-image: url('img/img1.jpeg');">
@@ -2231,7 +1601,6 @@
       </section>
     </div>
 
-
     <div id="seccion-conclusiones" class="pantalla">
       <section class="subhero" style="background-image: url('img/img1.jpeg');">
         <div class="subhero-overlay"></div>
@@ -2269,7 +1638,6 @@
       </section>
     </div>
 
-
     <footer class="pie-pagina">
       <div class="contenedor-footer">
         <div class="col-footer">
@@ -2280,10 +1648,11 @@
         <div class="col-footer">
           <h3>Integrantes</h3>
           <ul class="lista-integrantes">
-            <li>Dallyana Lozano</li>
+            <li>Estalin Echeverría</li>
             <li>Jennifer Cordones</li>
             <li>Jennifer Oyasa</li>
             <li>Eduardo Loayza</li>
+            <li>Esneider Imba</li>
           </ul>
         </div>
 
